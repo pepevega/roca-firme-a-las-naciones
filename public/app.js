@@ -93,28 +93,28 @@ function pintarGaleria(albumes) {
   pintar(mezcla, 24);
 }
 
-// Mientras llega el contenido la página crece: se mantiene en su lugar hasta que la persona la toque.
-let tocada = false;
-for (const tipo of ["pointerdown", "touchstart", "wheel", "keydown"]) addEventListener(tipo, () => { tocada = true; }, { once: true, passive: true });
+// La página crece mientras llegan videos y fotos: el destino se mantiene en su lugar hasta que la persona la toque.
 const invitacion = location.hash === "#eventos";
-function colocar() {
-  if (tocada) return;
-  if (invitacion) $("#eventos").scrollIntoView({ behavior: "instant" });
-  else scrollTo({ top: 0, behavior: "instant" });
-}
-const tamano = new ResizeObserver(colocar);
-tamano.observe(document.body);
-setTimeout(() => {
-  tamano.disconnect();
-  if (invitacion) history.replaceState(null, "", location.pathname + location.search);
-}, 5000);
+let destino = invitacion ? $("#eventos") : $("#inicio");
+let modo = "instant";
+let espera;
+const colocar = () => destino?.scrollIntoView({ behavior: modo });
+const soltar = () => { destino = null; };
+for (const tipo of ["pointerdown", "touchstart", "wheel", "keydown"]) addEventListener(tipo, soltar, { passive: true });
+new ResizeObserver(colocar).observe(document.body);
+espera = setTimeout(soltar, 5000);
+if (invitacion) setTimeout(() => history.replaceState(null, "", location.pathname + location.search), 1000);
 
 // El menú se desplaza sin cambiar la dirección, para que al volver a abrir se vea la portada.
 document.addEventListener("click", (e) => {
   const enlace = e.target.closest('a[href^="#"]:not(.salto)');
   if (!enlace) return;
   e.preventDefault();
-  $(enlace.getAttribute("href")).scrollIntoView();
+  destino = $(enlace.getAttribute("href"));
+  modo = "auto";
+  colocar();
+  clearTimeout(espera);
+  espera = setTimeout(soltar, 3000);
 });
 
 $("#menu").onclick = (e) => { if (e.target.closest("a")) $("#menu").hidePopover(); };
