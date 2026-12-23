@@ -1,23 +1,23 @@
-h3{font:600 1.41rem/1.15 var(--titular);margin:0}
+h3{font:500 1.41rem/1.15 var(--titular);margin:0}
 .control{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem}
-.enlace{border:0;background:none;padding:.3rem 0;color:var(--telon);text-decoration:underline;text-underline-offset:.2em}
+.enlace{border:0;background:none;padding:.3rem 0;color:var(--bronce);text-decoration:underline;text-underline-offset:.2em}
 body:not(.admin) .solo-admin{display:none}
 /* Calendario de pared: la hoja del día se desprende al elegir otra fecha. */
 .agenda{display:grid;grid-template-columns:minmax(17rem,23rem) 1fr;gap:clamp(1.5rem,4vw,4rem);margin:3.5rem 0 4rem;padding:0 clamp(1.2rem,3vw,3rem) clamp(1.5rem,3vw,2.6rem);background:var(--telon)}
-.taco{position:relative;margin:-2rem 0 -4.2rem;filter:drop-shadow(0 14px 16px #10143a66)}
+.taco{position:relative;margin:-2rem 0 -4.2rem;filter:drop-shadow(0 14px 16px #0006)}
 #hoja,.arrancada{display:flex;flex-direction:column;height:100%;min-height:31rem;background:#fff;padding:0 1.6rem 1.6rem;text-align:center;box-shadow:0 5px 0 -1px #eef0f1,0 6px 0 -1px #aab1b7,0 11px 0 -3px #eef0f1,0 12px 0 -3px #aab1b7}
 #hoja::before,.arrancada::before{content:"";flex:none;height:3rem;margin:0 -1.6rem 1.1rem;background:radial-gradient(circle at 22% 50%,var(--telon) .55rem,#0000 .6rem),radial-gradient(circle at 78% 50%,var(--telon) .55rem,#0000 .6rem),var(--dorado);border-bottom:2px dashed #fff}
 .arrancada{position:absolute;inset:0;pointer-events:none;box-shadow:none;transform-origin:85% 0}
 .arrancada::before{background:none;border-color:#0000}
 .arrancada{clip-path:inset(3rem 0 0)}
-.hoja-mes{font:600 1.11rem/1.2 var(--titular);margin:0}
-.hoja-dia{font:600 clamp(7rem,11vw,10rem)/.86 var(--titular);color:var(--telon);margin:.6rem 0 .3rem;font-variant-numeric:lining-nums}
-.dorado{color:#d9481f}
-.hoja-semana{font:600 1.41rem/1.2 var(--titular);margin:0}
+.hoja-mes{font:500 1.11rem/1.2 var(--titular);margin:0}
+.hoja-dia{font:500 clamp(7rem,11vw,10rem)/.86 var(--titular);color:var(--telon);margin:.6rem 0 .3rem;font-variant-numeric:lining-nums}
+.dorado{color:#9a6a10}
+.hoja-semana{font:500 1.41rem/1.2 var(--titular);margin:0}
 .hoja-semana::first-letter{text-transform:uppercase}
-.falta{margin:.7rem auto 0;padding:.1rem .9rem;background:var(--telon);color:#fff;font-weight:700}
-.cita{border-top:1px solid #cfd5ee;margin-top:1.2rem;padding-top:1.1rem}
-.cita h4{font:600 1.15rem/1.2 var(--titular);margin:0 0 .2rem;overflow-wrap:anywhere}
+.falta{border-radius:2px;margin:.7rem auto 0;padding:.1rem .9rem;background:var(--telon);color:#fff;font-weight:700}
+.cita{border-top:1px solid #d8d4ce;margin-top:1.2rem;padding-top:1.1rem}
+.cita h4{font:500 1.15rem/1.2 var(--titular);margin:0 0 .2rem;overflow-wrap:anywhere}
 .cita p{margin:.4rem 0 0;white-space:pre-line;overflow-wrap:anywhere}
 .cita .control{justify-content:center;margin-top:.7rem}
 .calendario{color:#fff;padding-top:clamp(1.3rem,2.5vw,2.2rem);min-width:0}
@@ -29,17 +29,17 @@ body:not(.admin) .solo-admin{display:none}
 .mes .enlace{color:#fff;white-space:nowrap;margin-right:.6rem}
 #dias{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem}
 #dias b{text-align:center;font-weight:500;font-size:1.05rem;color:#fff;padding-bottom:.2rem}
-#dias button{position:relative;min-width:0;min-height:5rem;border:0;background:#4355fa;color:#fff;padding:.4rem .5rem;text-align:left;display:flex;flex-direction:column;gap:.15rem;transition:transform .2s}
-#dias button:hover{transform:translateY(-3px);background:#5f6efc}
-#dias i{font:600 1.07rem/1 var(--titular)}
-#dias .pasado{background:#2f42f0;color:#c5ccff}
+#dias button{position:relative;min-width:0;min-height:5rem;border:0;background:#3b3835;color:#fff;padding:.4rem .5rem;text-align:left;display:flex;flex-direction:column;gap:.15rem;transition:transform .2s}
+#dias button:hover{transform:translateY(-3px);background:#524e49}
+#dias i{font:500 1.07rem/1 var(--titular)}
+#dias .pasado{background:#2f2d2b;color:#b3ada6}
 #dias .dom{background:var(--oro);color:var(--tinta)}
-#dias .dom:hover{background:#ffdb6b}
+#dias .dom:hover{background:#eccb5c}
 #dias .dom.pasado{background:none;box-shadow:inset 0 0 0 2px var(--oro);color:var(--oro)}
 #dias .con-evento{background:#fff;color:var(--tinta)}
-#dias .con-evento:hover{background:#e4eaff}
+#dias .con-evento:hover{background:#f8f0da}
 #dias .con-evento.dom{border-top:6px solid var(--oro);padding-top:calc(.4rem - 6px)}
-#dias .con-evento.pasado{background:#c5ccff}
+#dias .con-evento.pasado{background:#b3ada6}
 #dias em{font:500 .95rem/1.15 var(--texto);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 #dias .hoy i{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}
 #dias [aria-pressed=true]{outline:3px solid #fff;outline-offset:2px;z-index:1}
@@ -50,11 +50,11 @@ body:not(.admin) .solo-admin{display:none}
 #lista-eventos{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:0 2.5rem}
 #lista-eventos button{width:100%;display:grid;grid-template-columns:4.2rem 1fr;gap:1.1rem;padding:1rem 0;border:0;border-top:2px solid var(--telon);background:none;color:inherit;text-align:left}
 #lista-eventos button:hover strong{text-decoration:underline}
-#lista-eventos time{font:600 2rem/1 var(--titular);text-align:center;color:var(--telon)}
+#lista-eventos time{font:500 2rem/1 var(--titular);text-align:center;color:var(--telon)}
 #lista-eventos time small{display:block;font:500 1rem/1.3 var(--texto)}
-#lista-eventos strong,#lista-notas h3{display:block;font:600 1.11rem/1.2 var(--titular)}
+#lista-eventos strong,#lista-notas h3{display:block;font:500 1.11rem/1.2 var(--titular)}
 #lista-notas p{margin:.3rem 0 0;white-space:pre-line;overflow-wrap:anywhere}
-#notas{background:#fff1c4}
+#notas{background:#f6eedb}
 #lista-notas{list-style:none;margin:0;padding:0;columns:3;column-gap:1.4rem}
 #lista-notas li{break-inside:avoid;background:#fff;padding:1.4rem 1.5rem;margin-bottom:1.4rem;border-top:6px solid;border-image:var(--dorado) 1}
 #lista-notas time{color:var(--gris);font-size:1rem}
@@ -72,18 +72,10 @@ body:not(.admin) .solo-admin{display:none}
 .agenda{margin-inline:calc(var(--m)*-1)}
 #dias{gap:.25rem}#dias button{min-height:0;aspect-ratio:1;align-items:center;justify-content:center;padding:0}
 #dias .con-evento.dom{padding:0}#dias em{display:none}#dias i{font-size:1.3rem}}
-/* Formas redondeadas del estilo general. */
-.agenda{border-radius:2.2rem}
-#hoja,.arrancada{border-radius:1.4rem}
-#hoja::before{border-radius:1.4rem 1.4rem 0 0}
-.falta,.mes [data-mes]{border-radius:9rem}
-#dias button{border-radius:.8rem}
-.claves span::before{border-radius:.3rem}
-#lista-notas li{border:0;border-radius:1.4rem;background:var(--oro)}
-#lista-notas li:nth-child(3n+2){background:#fff}
-#lista-notas li:nth-child(3n){background:var(--coral)}
-#lista-notas time{color:inherit}
-#editor{border:0;border-radius:1.6rem}
-#editor input,#editor textarea{border-radius:.7rem}
-@media(max-width:640px){.agenda{margin-inline:calc(var(--m)*-1 + var(--aire))}#dias button{border-radius:.65rem}}
-#lista-notas .enlace{color:inherit}
+#hoja::before{background:radial-gradient(circle at 22% 50%,#1d1c1b .55rem,#0000 .6rem),radial-gradient(circle at 78% 50%,#1d1c1b .55rem,#0000 .6rem),var(--dorado)}
+#dias button{border-radius:2px}
+#lista-eventos button{border-top-color:var(--oro)}
+#lista-eventos time{color:var(--bronce)}
+#editor{border-radius:3px}
+#eventos{background:var(--claro)}
+@media(max-width:640px){.agenda{margin-inline:calc(var(--m)*-1)}}

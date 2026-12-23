@@ -9,20 +9,21 @@ const fecha = (f) => new Date(f).toLocaleDateString("es-MX", { day: "numeric", m
 
 // Lecturas de la Biblia: nombre, número de videos, lista, alto y color del libro.
 const LIBROS = [
-  ["Pentateuco", 19, "PL6k-O7iJa09OfLKfX9mYgWlnDS3Dab90M", 22, "#2438f5"],
-  ["Libros históricos", 25, "PL6k-O7iJa09P_jXuAlyEeENVnd9N0YASE", 20, "#c2371b"],
-  ["Libros poéticos", 12, "PL6k-O7iJa09OQOtIXpIWykIeDcVtzhU9v", 23, "#10143a"],
-  ["Profetas mayores", 17, "PL6k-O7iJa09OBvUqcP9MhggX8Pu-AZYQH", 21, "#0b7a64"],
-  ["Profetas menores", 4, "PL6k-O7iJa09M4q3cRT8qcvl_ljmdpEQUK", 19, "#6a3de8"],
-  ["Evangelios", 11, "PL6k-O7iJa09PDAOpAaJl-CzHMsf0uhvYp", 23, "#2438f5"],
-  ["Hechos", 4, "PL6k-O7iJa09PUI_Vw4LErxzNkAkf_rRKp", 20, "#c2371b"],
-  ["Epístolas paulinas", 8, "PL6k-O7iJa09PkTC8NWc7p3h3YECI8AwB-", 22, "#0b7a64"],
-  ["Epístolas generales", 4, "PL6k-O7iJa09MdE6LLBndIoyrIv_3BC3-m", 21, "#10143a"],
-  ["Apocalipsis", 2, "PL6k-O7iJa09Nb7qvMFk_uMHyyWmdBw8gN", 19, "#6a3de8"],
+  ["Pentateuco", 19, "PL6k-O7iJa09OfLKfX9mYgWlnDS3Dab90M", 22, "#e0b640"],
+  ["Libros históricos", 25, "PL6k-O7iJa09P_jXuAlyEeENVnd9N0YASE", 20, "#f1eee8"],
+  ["Libros poéticos", 12, "PL6k-O7iJa09OQOtIXpIWykIeDcVtzhU9v", 23, "#8a5a0c"],
+  ["Profetas mayores", 17, "PL6k-O7iJa09OBvUqcP9MhggX8Pu-AZYQH", 21, "#c8962a"],
+  ["Profetas menores", 4, "PL6k-O7iJa09M4q3cRT8qcvl_ljmdpEQUK", 19, "#5a554f"],
+  ["Evangelios", 11, "PL6k-O7iJa09PDAOpAaJl-CzHMsf0uhvYp", 23, "#e0b640"],
+  ["Hechos", 4, "PL6k-O7iJa09PUI_Vw4LErxzNkAkf_rRKp", 20, "#f1eee8"],
+  ["Epístolas paulinas", 8, "PL6k-O7iJa09PkTC8NWc7p3h3YECI8AwB-", 22, "#8a5a0c"],
+  ["Epístolas generales", 4, "PL6k-O7iJa09MdE6LLBndIoyrIv_3BC3-m", 21, "#c8962a"],
+  ["Apocalipsis", 2, "PL6k-O7iJa09Nb7qvMFk_uMHyyWmdBw8gN", 19, "#5a554f"],
 ];
+const CLAROS = ["#e0b640", "#f1eee8", "#c8962a"];
 $("#estante").append(...LIBROS.map(([nombre, n, id, alto, color]) => {
   const li = el("li", {}, el("a", { href: `https://www.youtube.com/playlist?list=${id}`, ariaLabel: `${nombre}, ${n} lecturas` }, nombre, el("span", { textContent: n })));
-  li.style.cssText = `--n:${n};--alto:${alto}rem;--c:${color}`;
+  li.style.cssText = `--n:${n};--alto:${alto}rem;--c:${color};--t:${CLAROS.includes(color) ? "#1d1c1b" : "#fff"}`;
   return li;
 }));
 
