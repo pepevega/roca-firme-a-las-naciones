@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roca Firme a las Naciones | Iglesia cristiana en Iztapalapa</title>
-<meta name="description" content="Un lugar de encuentro con Dios. Iglesia cristiana en Leyes de Reforma, Iztapalapa, Ciudad de México. Videos, fotos y cómo llegar.">
+<meta name="description" content="Un lugar de encuentro con Dios. Iglesia cristiana en Leyes de Reforma, Iztapalapa. Domingos de 12:00 a 2:00 p.m.">
 <meta property="og:title" content="Roca Firme a las Naciones">
-<meta property="og:description" content="Un lugar de encuentro con Dios en Iztapalapa, Ciudad de México.">
-<meta property="og:image" content="https://i.ytimg.com/vi/DqGguAiJKAQ/hqdefault.jpg">
+<meta property="og:description" content="Un lugar de encuentro con Dios en Iztapalapa, Ciudad de México. Domingos a las 12:00 p.m.">
+<meta property="og:image" content="https://i.ytimg.com/vi/FrhoUImREWU/hqdefault.jpg">
 <meta name="theme-color" content="#24211f">
 <link rel="icon" href="/icono.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,55 +17,62 @@
 <body>
 <a class="salto" href="#contenido">Ir al contenido</a>
 <header class="portada">
-  <div class="brazo a1"></div>
+  <div class="brazo a1"><a id="reciente" hidden></a></div>
   <div class="brazo a2">
-    <nav aria-label="Secciones"><a href="#videos">Videos</a><a href="#fotos">Fotos</a><a href="#programa">Programa</a><a href="#visitanos">Visítanos</a></nav>
+    <nav aria-label="Secciones"><a href="#videos">Videos</a><a href="#galeria" hidden>Galería</a><a href="#publicaciones">Publicaciones</a><a href="#visitanos">Visítanos</a></nav>
     <h1>Roca Firme <span>a las Naciones</span></h1>
   </div>
-  <div class="brazo a3"><p class="domingo">Domingos<br>11:00 a.m.</p></div>
+  <div class="brazo a3"><p class="domingo">Domingos<br>12:00 a 2:00 p.m.</p></div>
   <div class="brazo a4">
     <p class="lema">Un lugar de encuentro con Dios</p>
     <p>Te invitamos a formar parte de lo que Dios está haciendo. Nuestra visión es provocar un encuentro real entre Dios y el hombre: ser como Jesús.</p>
-    <p class="acciones"><a class="boton" href="#visitanos">Cómo llegar</a><a href="#videos">Ver los videos</a></p>
+    <p class="domingo-movil">Domingos de 12:00 a 2:00 p.m.</p>
+    <p class="acciones"><a class="boton" href="#visitanos">Cómo llegar</a><a href="https://wa.me/525532404179">Escribir por WhatsApp</a></p>
   </div>
 </header>
 <main id="contenido">
   <section id="videos">
     <div class="titulo"><h2>Videos</h2><a href="https://www.youtube.com/@rocafirmealasnaciones5311">Ir al canal de YouTube</a></div>
     <div id="lista-videos" class="videos"><noscript><p>Mira todos los videos en <a href="https://www.youtube.com/@rocafirmealasnaciones5311">nuestro canal de YouTube</a>.</p></noscript></div>
-    <div class="biblia">
-      <div><h3>La Biblia completa, leída en voz alta</h3><p>106 lecturas en la Nueva Traducción Viviente, de Génesis a Apocalipsis.</p><p><a href="https://www.youtube.com/playlist?list=PL6k-O7iJa09M5bWqhiLV_h7nKAId_czzy">Escuchar desde el principio</a></p></div>
-      <ul id="listas"></ul>
-    </div>
   </section>
-  <section id="fotos">
-    <div class="titulo"><h2>Fotos</h2><a href="https://www.facebook.com/profile.php?id=100064447491493&amp;sk=photos">Ver todas en Facebook</a></div>
-    <div id="albumes"></div>
+  <section id="biblia">
+    <div class="titulo"><h2>La Biblia completa, leída en voz alta</h2><a href="https://www.youtube.com/playlist?list=PL6k-O7iJa09M5bWqhiLV_h7nKAId_czzy">Escuchar desde Génesis</a></div>
+    <p>106 lecturas en la Nueva Traducción Viviente. Toma un libro del estante; los más anchos tienen más lecturas.</p>
+    <ul id="estante"></ul>
+  </section>
+  <section id="galeria" hidden>
+    <div class="titulo"><h2>Galería</h2><div id="filtros" role="group" aria-label="Filtrar fotos por evento"></div></div>
+    <div id="fotos"></div>
+    <button id="mas" class="boton" hidden>Ver más fotos</button>
+  </section>
+  <section id="publicaciones">
+    <div class="titulo"><h2>Publicaciones</h2><div class="flechas"><button data-mover="-1" aria-label="Publicaciones anteriores">‹</button><button data-mover="1" aria-label="Más publicaciones">›</button></div></div>
+    <div id="tira" tabindex="0" role="group" aria-label="Publicaciones de Facebook">
+      <iframe id="muro" title="Publicaciones más recientes en Facebook" loading="lazy" allow="encrypted-media; picture-in-picture; web-share"></iframe>
+    </div>
+    <p><a href="https://www.facebook.com/profile.php?id=100064447491493">Ver todas en Facebook</a></p>
   </section>
   <section id="programa">
-    <div class="programa">
-      <div>
-        <h2>Vida en Plenitud</h2>
-        <p>Ricardo González y Yessica Olvera conversan en vivo por Facebook sobre la fe en la vida diaria. Entre los temas recientes están «Más allá de las luces», «Sanar para disfrutar» y «Vuelve a intentarlo».</p>
-        <p><a class="boton" href="https://www.facebook.com/profile.php?id=100064447491493">Seguir en Facebook</a></p>
-      </div>
-      <iframe id="muro" title="Publicaciones recientes de Roca Firme a las Naciones en Facebook" loading="lazy" allow="encrypted-media; picture-in-picture; web-share"></iframe>
+    <div>
+      <h2>Vida en Plenitud</h2>
+      <p>Ricardo González y Yessica Olvera conversan en vivo por Facebook sobre la fe en la vida diaria.</p>
+      <p><a class="boton claro" href="https://www.facebook.com/profile.php?id=100064447491493&amp;sk=reels_tab">Ver los programas</a></p>
     </div>
+    <iframe title="Programa: Sanar para disfrutar" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture; web-share" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F100064447491493%2Fvideos%2F3294575907399054%2F&amp;show_text=false&amp;locale=es_LA"></iframe>
   </section>
   <section id="visitanos">
-    <h2>Visítanos</h2>
-    <div class="visita">
-      <div>
-        <h3>Domingos, 11:00 a.m. a 1:00 p.m.</h3>
-        <address>Calle 16 de Marzo de 1861 núm. 2146<br>Col. Leyes de Reforma 3ra Sección<br>Iztapalapa, 09310, Ciudad de México</address>
-        <p><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+16+de+Marzo+de+1861+2146%2C+Leyes+de+Reforma+3ra+Secci%C3%B3n%2C+Iztapalapa%2C+09310+CDMX">Abrir en Google Maps</a></p>
-      </div>
-      <iframe title="Mapa de la ubicación" loading="lazy" src="https://maps.google.com/maps?q=Calle+16+de+Marzo+de+1861+2146%2C+Leyes+de+Reforma+3ra+Secci%C3%B3n%2C+Iztapalapa%2C+09310+CDMX&amp;z=16&amp;hl=es&amp;output=embed"></iframe>
+    <div>
+      <h2>Visítanos</h2>
+      <p class="hora">Domingos<br>de 12:00 a 2:00 p.m.</p>
+      <address>Calle 16 de Marzo de 1861 núm. 2146<br>Col. Leyes de Reforma 3ra Sección<br>Iztapalapa, 09310, Ciudad de México</address>
+      <p class="acciones"><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+16+de+Marzo+de+1861+2146%2C+Leyes+de+Reforma+3ra+Secci%C3%B3n%2C+Iztapalapa%2C+09310+CDMX">Abrir en Google Maps</a><a href="https://wa.me/525532404179">WhatsApp 55 3240 4179</a></p>
     </div>
+    <iframe title="Mapa de la ubicación" loading="lazy" src="https://maps.google.com/maps?q=Calle+16+de+Marzo+de+1861+2146%2C+Leyes+de+Reforma+3ra+Secci%C3%B3n%2C+Iztapalapa%2C+09310+CDMX&amp;z=16&amp;hl=es&amp;output=embed"></iframe>
   </section>
 </main>
-<footer><p>Roca Firme a las Naciones</p><p><a href="https://www.facebook.com/profile.php?id=100064447491493">Facebook</a><a href="https://www.youtube.com/@rocafirmealasnaciones5311">YouTube</a></p></footer>
-<dialog id="visor" aria-label="Foto ampliada"><img alt=""><div><button data-paso="-1">Anterior</button><a>Ver en Facebook</a><button data-paso="1">Siguiente</button><button data-cerrar>Cerrar</button></div></dialog>
+<footer><p>Roca Firme a las Naciones</p><p><a href="https://wa.me/525532404179">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100064447491493">Facebook</a><a href="https://www.youtube.com/@rocafirmealasnaciones5311">YouTube</a></p></footer>
+<a class="whats" href="https://wa.me/525532404179"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>WhatsApp</a>
+<dialog id="visor" aria-label="Foto ampliada"><img alt=""><div><button data-paso="-1">Anterior</button><button data-paso="1">Siguiente</button><a>Ver en Facebook</a><button data-cerrar>Cerrar</button></div></dialog>
 <script src="/app.js" type="module"></script>
 </body>
 </html>

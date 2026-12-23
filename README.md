@@ -11,14 +11,18 @@ Se actualizan solos desde el canal de YouTube. No requieren clave.
 
 ## Fotos
 
-Sin token, la página muestra insertos oficiales de Facebook: tres publicaciones fijas (`INSERTOS` en `public/_worker.js`) y el muro, que se actualiza solo.
+La galería toma las fotos de la carpeta `fotos/` de este repositorio, que debe ser público. Para agregar fotos: súbelas a `fotos/` (nombres sin espacios ni acentos, en .jpg o .webp) y anótalas en `fotos/galeria.json`. Aparecen en unos 30 minutos, sin volver a publicar.
 
-Para que cada publicación nueva con fotos cree su propia sección en la galería:
+Para que la galería lea Facebook sola:
 
 1. En developers.facebook.com, un administrador de la página crea una app y genera un token de acceso **de la página** de larga duración con el permiso `pages_read_engagement` (y `pages_show_list` para elegir la página).
 2. En Cloudflare: Workers & Pages > `rocafirmealasnaciones` > Settings > Variables and Secrets. Agregar un secreto llamado `FB_PAGE_TOKEN` en producción y volver a publicar.
 
 El token nunca debe guardarse en este repositorio.
+
+## Publicaciones
+
+El primer cuadro es el muro de Facebook y se actualiza solo. Los demás son publicaciones destacadas: `PUBLICACIONES` en `public/_worker.js`.
 
 ## Horarios y dirección
 

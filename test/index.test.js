@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { leerFeed, unirVideos, leerPublicaciones } from "../public/_worker.js";
+import { leerFeed, unirVideos, leerPublicaciones, leerGaleria } from "../public/_worker.js";
 
 test("lee el feed de YouTube", () => {
   const xml = "<feed><title>Canal</title><entry><yt:videoId>FrhoUImREWU</yt:videoId><title>Fe &amp; vida</title><published>2026-12-22T00:00:00+00:00</published></entry></feed>";
@@ -27,4 +27,9 @@ test("responde con lo guardado y actualiza si ya venció", async () => {
   const r = await (await import("../public/_worker.js")).default.fetch(new Request("https://x/api/contenido"), env, { waitUntil: (p) => (tarea = p) });
   assert.deepEqual((await r.json()).videos, [{ id: "x" }]);
   assert.deepEqual((await tarea).videos, [{ id: "x" }]);
+});
+test("la galería apunta a archivos que existen", async () => {
+  const { readFile, access } = await import("node:fs/promises");
+  const lista = JSON.parse(await readFile("fotos/galeria.json", "utf8"));
+  for (const a of leerGaleria(lista)) for (const f of a.fotos) await access("." + f.src);
 });
