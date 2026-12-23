@@ -41,27 +41,99 @@ function guardarCodigo(c) {
   pintar();
 }
 
+function sumar(f, dias) {
+  const d = aFecha(f);
+  d.setUTCDate(d.getUTCDate() + dias);
+  return aTexto(d);
+}
 const delDia = (f) => [...(esDomingo(f) ? [reunion(f)] : []), ...datos.eventos.filter((e) => e.fecha === f)].sort((a, b) => a.hora.localeCompare(b.hora));
+
+const proximoDomingo = () => sumar(hoy, (7 - aFecha(hoy).getUTCDay()) % 7);
+const horario = (e) => (e.fijo ? "12:00 a 2:00 p.m." : hora(e.hora));
+
+// Sin una fecha elegida, la hoja muestra lo más próximo.
+const enHoja = () => elegido || [proximoDomingo(), ...datos.eventos.map((e) => e.fecha).filter((f) => f >= hoy)].sort()[0];
+
+function elegir(f) {
+  elegido = f;
+  if (f) mes = f.slice(0, 7);
+  pintar();
+  $("#hoja").scrollIntoView({ block: "nearest" });
+}
 
 function pintarCalendario() {
   $("#mes").textContent = formato(`${mes}-01`, { month: "long", year: "numeric" });
-  const dia = aFecha(`${mes}-01`);
+  $("#ver-proximos").hidden = !elegido && mes === hoy.slice(0, 7);
+  const enfocado = document.activeElement?.dataset.dia;
   const celdas = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"].map((d) => el("b", { textContent: d }));
-  for (let i = 0; i < dia.getUTCDay(); i++) celdas.push(el("span", { className: "fuera" }));
-  for (; aTexto(dia).startsWith(mes); dia.setUTCDate(dia.getUTCDate() + 1)) {
-    const f = aTexto(dia);
+  for (let f = `${mes}-01`; f.startsWith(mes); f = sumar(f, 1)) {
     const cosas = delDia(f);
-    const celda = el(cosas.length ? "button" : "span", { className: f === hoy ? "hoy" : "" }, el("i", { textContent: dia.getUTCDate() }),
-      ...cosas.slice(0, 2).map((e) => el("em", { className: e.fijo ? "" : "evento", textContent: e.fijo ? "Reunión" : e.titulo })));
-    if (cosas.length) {
-      celda.ariaLabel = `${formato(f, { day: "numeric", month: "long" })}: ${cosas.map((e) => e.titulo).join(", ")}`;
-      celda.ariaPressed = String(f === elegido);
-      celda.onclick = () => { elegido = f === elegido ? "" : f; pintar(); };
-    }
+    const eventos = cosas.filter((e) => !e.fijo);
+    const clases = [f === hoy && "hoy", f < hoy && "pasado", esDomingo(f) && "dom", eventos.length && "con-evento"];
+    const celda = el("button", {
+      className: clases.filter(Boolean).join(" "), ariaPressed: String(f === enHoja()), onclick: () => elegir(f),
+      ariaLabel: [formato(f, { day: "numeric", month: "long" }), ...cosas.map((e) => e.titulo)].join(", "),
+    }, el("i", { textContent: Number(f.slice(8)) }),
+      ...(eventos.length ? [el("em", { textContent: eventos[0].titulo + (eventos.length > 1 ? ` y ${eventos.length - 1} más` : "") })] : []));
+    celda.dataset.dia = f;
     celdas.push(celda);
   }
-  while ((celdas.length - 7) % 7) celdas.push(el("span", { className: "fuera" }));
+  celdas[7].style.gridColumnStart = aFecha(`${mes}-01`).getUTCDay() + 1;
   $("#dias").replaceChildren(...celdas);
+  if (enfocado) $(`[data-dia="${enfocado}"]`)?.focus({ preventScroll: true });
+}
+
+function enlaceCalendario(e) {
+  const junto = (f) => f.replaceAll("-", "");
+  let fechas = `${junto(e.fecha)}/${junto(sumar(e.fecha, 1))}`;
+  if (e.hora) {
+    // Se reservan dos horas; la hora local se interpreta con ctz.
+    const inicio = new Date(`${e.fecha}T${e.hora}:00Z`);
+    const marca = (d) => d.toISOString().slice(0, 19).replace(/[-:]/g, "");
+    fechas = `${marca(inicio)}/${marca(new Date(inicio.getTime() + 72e5))}`;
+  }
+  const q = new URLSearchParams({
+    action: "TEMPLATE", text: `${e.titulo}, Roca Firme a las Naciones`, dates: fechas, ctz: "America/Mexico_City", details: e.detalle,
+    location: e.lugar || (e.fijo ? "Calle 16 de Marzo de 1861 2146, Leyes de Reforma 3ra Sección, Iztapalapa, 09310 CDMX" : ""),
+  });
+  if (e.fijo) q.set("recur", "RRULE:FREQ=WEEKLY;BYDAY=SU");
+  return `https://calendar.google.com/calendar/render?${q}`;
+}
+
+function enlaceInvitar(e) {
+  const texto = [`Te invito: ${e.titulo}`, [formato(e.fecha, { weekday: "long", day: "numeric", month: "long" }), horario(e)].filter(Boolean).join(", "), e.lugar, `${location.origin}/#eventos`];
+  return `https://wa.me/?text=${encodeURIComponent(texto.filter(Boolean).join("\n"))}`;
+}
+
+function pintarHoja() {
+  const f = enHoja();
+  const hoja = $("#hoja");
+  const cosas = delDia(f);
+  const faltan = (aFecha(f) - aFecha(hoy)) / 864e5;
+  // Al cambiar de día, la hoja anterior se arranca del bloque.
+  if (hoja.dataset.fecha && hoja.dataset.fecha !== f && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    const vieja = hoja.cloneNode(true);
+    vieja.removeAttribute("id");
+    vieja.removeAttribute("aria-live");
+    vieja.className = "arrancada";
+    vieja.inert = true;
+    hoja.after(vieja);
+    vieja.animate([{}, { transform: "rotate(-5deg)", opacity: 1, offset: 0.35 }, { transform: "translateY(9rem) rotate(-13deg)", opacity: 0 }], { duration: 520, easing: "ease-in" }).finished.finally(() => vieja.remove());
+  }
+  hoja.dataset.fecha = f;
+  hoja.replaceChildren(
+    el("p", { className: "hoja-mes", textContent: formato(f, { month: "long", year: "numeric" }) }),
+    el("p", { className: `hoja-dia${esDomingo(f) ? " dorado" : ""}`, textContent: Number(f.slice(8)) }),
+    el("p", { className: "hoja-semana", textContent: formato(f, { weekday: "long" }) }),
+    ...(faltan >= 0 && cosas.length ? [el("p", { className: "falta", textContent: ["Hoy", "Mañana"][faltan] ?? `Faltan ${faltan} días` })] : []),
+    ...cosas.map((e) => el("div", { className: "cita" }, el("h4", { textContent: e.titulo }),
+      ...[horario(e), e.lugar, e.detalle].filter(Boolean).map((t) => el("p", { textContent: t })),
+      ...(faltan >= 0 ? [el("div", { className: "control" },
+        el("a", { href: enlaceInvitar(e), target: "_blank", rel: "noopener", textContent: "Invitar por WhatsApp" }),
+        el("a", { href: enlaceCalendario(e), target: "_blank", rel: "noopener", textContent: "Guardar en Google Calendar" }))] : []),
+      ...acciones("evento", e))),
+    ...(cosas.length ? [] : [el("div", { className: "cita" }, el("p", { textContent: "No hay eventos este día." }))]),
+  );
 }
 
 function acciones(tipo, cosa) {
@@ -72,17 +144,13 @@ function acciones(tipo, cosa) {
 }
 
 function pintarLista() {
-  const domingo = aFecha(hoy);
-  domingo.setUTCDate(domingo.getUTCDate() + ((7 - domingo.getUTCDay()) % 7));
-  const lista = elegido ? delDia(elegido)
-    : [reunion(aTexto(domingo)), ...datos.eventos.filter((e) => e.fecha >= hoy)].sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
-  $("#titulo-lista").textContent = elegido ? formato(elegido, { weekday: "long", day: "numeric", month: "long" }) : "Próximos eventos";
-  $("#ver-proximos").hidden = !elegido;
-  $("#lista-eventos").replaceChildren(...lista.map((e) => el("li", {},
-    el("time", { dateTime: e.fecha }, String(aFecha(e.fecha).getUTCDate()), el("small", { textContent: formato(e.fecha, { month: "short" }) })),
-    el("div", {}, el("strong", { textContent: e.titulo }),
-      el("span", { textContent: [formato(e.fecha, { weekday: "long" }), e.fijo ? "12:00 a 2:00 p.m." : hora(e.hora), e.lugar].filter(Boolean).join(", ") }),
-      ...(e.detalle ? [el("p", { textContent: e.detalle })] : []), ...acciones("evento", e)))));
+  const eventos = datos.eventos.filter((e) => e.fecha >= hoy);
+  // Las reuniones de los domingos completan la lista cuando hay pocos eventos.
+  const domingos = Array.from({ length: Math.max(1, 3 - eventos.length) }, (_, i) => reunion(sumar(proximoDomingo(), i * 7)));
+  const lista = [...domingos, ...eventos].sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+  $("#lista-eventos").replaceChildren(...lista.map((e) => el("li", {}, el("button", { onclick: () => elegir(e.fecha) },
+    el("time", { dateTime: e.fecha }, String(Number(e.fecha.slice(8))), el("small", { textContent: formato(e.fecha, { month: "short" }) })),
+    el("span", {}, el("strong", { textContent: e.titulo }), [formato(e.fecha, { weekday: "long" }), horario(e), e.lugar].filter(Boolean).join(", "))))));
 }
 
 function pintarNotas() {
@@ -92,7 +160,7 @@ function pintarNotas() {
     el("p", { textContent: n.texto }), ...acciones("nota", n))));
 }
 
-function pintar() { pintarCalendario(); pintarLista(); pintarNotas(); }
+function pintar() { pintarCalendario(); pintarHoja(); pintarLista(); pintarNotas(); }
 
 // Cada formulario: título, botón y campos [nombre, etiqueta, propiedades].
 const FORMULARIOS = {
@@ -135,7 +203,7 @@ formulario.onsubmit = async (e) => {
       await pedir({ accion: `borrar-${cosa.tipo}`, id: cosa.id });
     } else {
       await pedir({ accion: tipo, id: cosa.id, ...v });
-      if (tipo === "evento") { mes = v.fecha.slice(0, 7); elegido = ""; pintar(); }
+      if (tipo === "evento") { elegir(v.fecha); }
     }
     editor.close();
   } catch (error) {
@@ -152,7 +220,7 @@ document.addEventListener("click", (e) => {
   else if ("codigo" in d) abrir("codigo");
   else if (d.nuevo) abrir(d.nuevo, d.nuevo === "evento" ? { fecha: elegido || hoy } : {});
   else if ("cancelar" in d) editor.close();
-  else if (e.target.id === "ver-proximos") { elegido = ""; pintar(); }
+  else if (e.target.id === "ver-proximos") { mes = hoy.slice(0, 7); elegir(""); }
   else if (d.mes) {
     const m = aFecha(`${mes}-01`);
     m.setUTCMonth(m.getUTCMonth() + Number(d.mes));

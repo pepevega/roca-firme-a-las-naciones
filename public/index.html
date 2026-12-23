@@ -20,7 +20,7 @@
 <header class="portada">
   <div class="brazo a1"><a id="reciente" hidden></a></div>
   <div class="brazo a2">
-    <nav aria-label="Secciones"><a href="#videos">Videos</a><a href="#eventos">Eventos</a><a href="#galeria" hidden>Galería</a><a href="#publicaciones">Publicaciones</a><a href="#visitanos">Visítanos</a></nav>
+    <nav aria-label="Secciones"><a href="#videos">Videos</a><a href="#eventos">Eventos</a><a href="#galeria" hidden>Galería</a><a href="#publicaciones">Publicaciones</a><a href="#musica">Música</a><a href="#visitanos">Visítanos</a></nav>
     <h1>Roca Firme <span>a las Naciones</span></h1>
   </div>
   <div class="brazo a3"><p class="domingo">Domingos<br>12:00 a 2:00 p.m.</p></div>
@@ -44,16 +44,15 @@
   <section id="eventos">
     <div class="titulo"><h2>Eventos</h2><div class="control"><button class="boton solo-admin" data-nuevo="evento">Agregar evento</button><button class="enlace solo-admin" data-codigo>Cambiar código</button><button class="enlace" data-entrar>Administrar</button></div></div>
     <div class="agenda">
+      <div class="taco"><article id="hoja" aria-live="polite"></article></div>
       <div class="calendario">
-        <div class="mes"><button data-mes="-1" aria-label="Mes anterior">‹</button><h3 id="mes" aria-live="polite"></h3><button data-mes="1" aria-label="Mes siguiente">›</button></div>
+        <div class="mes"><h3 id="mes" aria-live="polite"></h3><button class="enlace" id="ver-proximos" aria-label="Volver a hoy" hidden>Hoy</button><button data-mes="-1" aria-label="Mes anterior">‹</button><button data-mes="1" aria-label="Mes siguiente">›</button></div>
         <div id="dias"></div>
-      </div>
-      <div>
-        <h3 id="titulo-lista">Próximos eventos</h3>
-        <ul id="lista-eventos"></ul>
-        <button class="enlace" id="ver-proximos" hidden>Ver todos los próximos</button>
+        <p class="claves"><span>Reunión dominical</span><span>Evento especial</span></p>
       </div>
     </div>
+    <h3>Próximos eventos</h3>
+    <ul id="lista-eventos"></ul>
   </section>
   <section id="galeria" hidden>
     <div class="titulo"><h2>Galería</h2><div id="filtros" role="group" aria-label="Filtrar fotos por evento"></div></div>
@@ -78,6 +77,15 @@
       <p><a class="boton claro" href="https://www.facebook.com/profile.php?id=100064447491493&amp;sk=reels_tab">Ver los programas</a></p>
     </div>
     <iframe title="Programa: Vuelve a intentarlo" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture; web-share" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F100064447491493%2Fvideos%2F1158619843318743%2F&amp;show_text=false&amp;locale=es_LA"></iframe>
+  </section>
+  <section id="musica">
+    <div>
+      <h2>Música para adorar</h2>
+      <p>Canciones de alabanza en español para acompañar tu semana, con Jesús Adrián Romero, Marcos Witt, Marcela Gandara, Lilly Goodman y más.</p>
+      <p>Para oírlas completas, inicia sesión en Spotify.</p>
+      <p class="acciones"><a class="boton" href="https://open.spotify.com/playlist/2HWscRmdtOQ7bUrJDMjESl">Abrir en Spotify</a></p>
+    </div>
+    <iframe title="Lista de canciones en Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/playlist/2HWscRmdtOQ7bUrJDMjESl"></iframe>
   </section>
   <section id="visitanos">
     <div>

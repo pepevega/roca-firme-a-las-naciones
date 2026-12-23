@@ -38,3 +38,7 @@ Están en `public/index.html`, sección `visitanos`, y el horario del domingo ta
     npm test
     npm run dev
     npm run deploy
+
+## Música
+
+La sección Música incrusta una lista de Spotify; lo que cambie en esa lista cambia solo en la página. Para usar otra, reemplaza el identificador `2HWscRmdtOQ7bUrJDMjESl` (aparece dos veces) en `public/index.html`.

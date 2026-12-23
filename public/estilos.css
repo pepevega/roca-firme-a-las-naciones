@@ -99,6 +99,12 @@ section{padding:clamp(3.5rem,8vw,7rem) var(--m)}
 #programa h2{margin-bottom:1.2rem}
 #programa iframe{width:100%;aspect-ratio:16/9;background:#000;box-shadow:0 0 0 6px #0a1738}
 
+/* El reproductor descansa sobre un pentagrama. */
+#musica{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:2.5rem clamp(2rem,6vw,6rem);background:repeating-linear-gradient(#0000 0 1.6rem,#c08e2a 1.6rem calc(1.6rem + 2px)) center/100% calc(8rem + 10px) no-repeat var(--blanco)}
+#musica>div{background:var(--blanco);padding:1.5rem 1.5rem 1.5rem 0}
+#musica h2{margin-bottom:1.2rem}
+#musica iframe{width:100%;height:32rem;border-radius:12px}
+
 #visitanos{display:grid;grid-template-columns:1fr 1.4fr;gap:2.5rem clamp(2rem,6vw,6rem);background:var(--basalto) url(/piedra.svg) center/cover;color:#f4f2ee}
 #visitanos .acciones a:not(.boton){color:#fff}
 .hora{font:400 clamp(1.7rem,3vw,2.4rem)/1.2 Marcellus,serif;margin:1.4rem 0;padding-left:1.2rem;border-left:6px solid;border-image:var(--dorado) 1}
@@ -112,7 +118,7 @@ footer p{margin:0}footer a{color:#fff;margin-right:1.4rem}
 
 @media(max-width:900px){
 .video,.video:nth-child(n+2):nth-child(-n+5){grid-column:span 6}.video:first-child{grid-column:1/-1}
-#programa,#visitanos{grid-template-columns:1fr}#fotos{columns:3}
+#programa,#musica,#visitanos{grid-template-columns:1fr}#musica{background:var(--blanco)}#musica>div{padding:0}#fotos{columns:3}
 /* En pantallas angostas los libros van acostados. */
 #estante{display:block;border-bottom-width:8px}
 #estante li{width:calc(48% + var(--n)*1.9%);min-width:14.5rem;margin:0 auto 3px 0}
