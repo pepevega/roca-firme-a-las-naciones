@@ -1,0 +1,84 @@
+:root{--basalto:#24211f;--cal:#e7eaec;--blanco:#fafbfb;--oro:#d3a033;--telon:#203f8c;--tinta:#25272a;--gris:#565c63;--m:clamp(1.25rem,5vw,5rem)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cal);color:var(--tinta);font:400 1.2rem/1.5 "Alegreya Sans",sans-serif}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5vw,3.8rem)}
+h3{font-size:1.6rem}
+p{margin:0 0 1rem;max-width:62ch}
+a{color:var(--telon);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+img,iframe{display:block;max-width:100%;border:0}
+.salto{position:absolute;left:-99rem}.salto:focus{left:1rem;top:1rem;z-index:5;background:#fff;padding:.6rem 1rem}
+.boton{display:inline-block;background:var(--telon);color:#fff;padding:.7rem 1.4rem;text-decoration:none;font-weight:700}
+.boton:hover{background:#16306f}
+
+/* La cruz del logotipo organiza la portada: cuatro brazos en L. */
+.portada{min-height:100svh;display:grid;grid-template:minmax(20rem,58fr) minmax(auto,42fr)/32fr 68fr;gap:clamp(.7rem,1.6vw,1.4rem);background:var(--basalto) url(/piedra.svg) center/cover;color:#f4f2ee;overflow:hidden}
+.brazo{border:0 solid;border-image:linear-gradient(120deg,#8a5a0c,#d3a033 45%,#f0cf6a 60%,#a8740f) 1;--g:clamp(4px,.55vw,8px)}
+.a1{border-width:0 var(--g) var(--g) 0}
+.a2{border-width:0 0 var(--g) var(--g);display:flex;flex-direction:column;justify-content:space-between;padding:1.6rem var(--m) clamp(1.2rem,3vw,2.5rem) clamp(1.1rem,3vw,3rem)}
+.a3{border-width:var(--g) var(--g) 0 0;padding:clamp(1.2rem,3vw,2.5rem);text-align:right}
+.a4{border-width:var(--g) 0 0 var(--g);padding:clamp(1.2rem,3vw,2.5rem) var(--m) 2.5rem clamp(1.1rem,3vw,3rem)}
+.portada a{color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.8rem;justify-content:flex-end}
+nav a{text-decoration:none;padding:.4rem 0}nav a:hover{text-decoration:underline}
+h1{font-family:"Marcellus SC",Marcellus,serif;font-size:clamp(2.7rem,8.2vw,8rem);line-height:.98;letter-spacing:-.01em}
+h1 span{display:block}
+.lema{font:400 clamp(1.4rem,2.4vw,2.1rem)/1.2 Marcellus,serif}
+.domingo{font:400 clamp(1.3rem,2.4vw,2.1rem)/1.25 Marcellus,serif;margin-left:auto}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin:1.6rem 0 0}
+
+section{padding:clamp(3.5rem,8vw,7rem) var(--m)}
+.titulo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 2rem;margin-bottom:2rem}
+.videos{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem 1.4rem}
+.video{color:inherit;text-decoration:none;display:block}
+.video:first-child{grid-column:span 2;grid-row:span 2}
+.video .marco{position:relative;display:block;aspect-ratio:16/9;background:#cdd2d6;overflow:hidden}
+.video img{width:100%;height:100%;object-fit:cover}
+.video .marco::after{content:"";position:absolute;left:0;bottom:0;width:3rem;height:3rem;background:var(--telon);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,36% 28%,36% 72%,72% 50%,36% 28%)}
+.video strong{display:block;margin-top:.6rem;font-weight:500;line-height:1.25}
+.video:first-child strong{font:400 1.9rem/1.15 Marcellus,serif}
+.video:hover strong{text-decoration:underline}
+.video small{color:var(--gris);font-size:1rem}
+.biblia{display:grid;grid-template-columns:1fr 1.6fr;gap:2rem clamp(2rem,6vw,6rem);margin-top:clamp(3rem,6vw,5rem);padding-top:2.5rem;border-top:2px solid var(--basalto)}
+.biblia h3{font-size:2rem;margin-bottom:1rem}
+#listas{columns:2;column-gap:2.5rem;list-style:none;padding:0;margin:0}
+#listas a{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid #b6bdc3;color:inherit;text-decoration:none;break-inside:avoid}
+#listas a:hover{color:var(--telon);text-decoration:underline}
+#listas span{color:var(--gris);white-space:nowrap}
+
+#fotos{background:var(--blanco)}
+.insertos{columns:2;column-gap:1.6rem;max-width:66rem}
+.insertos iframe{width:100%;margin-bottom:1.6rem;break-inside:avoid}
+.album{margin-bottom:3.5rem}
+.album header{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;align-items:baseline;margin-bottom:1rem}
+.album time{color:var(--gris)}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(14rem,46%),1fr));gap:.6rem}
+.rejilla button{padding:0;border:0;background:#cdd2d6;cursor:zoom-in;aspect-ratio:1;overflow:hidden}
+.rejilla img{width:100%;height:100%;object-fit:cover}
+.mas{margin-top:1rem;font:inherit;font-weight:700;background:none;border:2px solid var(--telon);color:var(--telon);padding:.5rem 1.2rem;cursor:pointer}
+#visor{border:0;padding:0;background:var(--basalto);color:#fff;max-width:96vw}
+#visor::backdrop{background:#000c}
+#visor img{max-height:82vh;margin:auto}
+#visor div{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:.8rem 1rem;align-items:center}
+#visor a,#visor button{color:#fff;font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:.3rem}
+
+.programa{display:grid;grid-template-columns:1fr minmax(0,500px);gap:3rem clamp(2rem,7vw,7rem);align-items:start}
+.programa h2{margin-bottom:1.4rem}
+#muro{width:100%;height:640px;background:#fff}
+#visitanos{background:var(--basalto) url(/piedra.svg) center/cover;color:#f4f2ee}
+.visita{display:grid;grid-template-columns:1fr 1.4fr;gap:2.5rem clamp(2rem,6vw,6rem);margin-top:2rem}
+.visita h3{font-size:1.9rem;margin-bottom:1rem}
+address{font-style:normal;margin-bottom:1.6rem}
+.visita iframe{width:100%;height:24rem}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding:1.6rem var(--m);background:#191715;color:#d9d6d1}
+footer p{margin:0}footer a{color:#fff;margin-left:1.4rem}footer a:first-child{margin-left:0}
+
+@media(max-width:900px){.videos{grid-template-columns:1fr 1fr}.programa,.visita,.biblia{grid-template-columns:1fr}}
+@media(max-width:640px){
+.portada{grid-template-columns:2.2rem 1fr}.domingo{display:none}.a3{padding:0}
+nav{justify-content:flex-start;gap:0 1rem;font-size:1.05rem}
+#listas,.insertos{columns:1}
+.video strong{font-size:1.1rem}.video:first-child strong{font-size:1.6rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
