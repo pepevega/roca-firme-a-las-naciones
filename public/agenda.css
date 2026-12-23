@@ -22,7 +22,7 @@ body:not(.admin) .solo-admin{display:none}
 .cita .control{justify-content:center;margin-top:.7rem}
 .calendario{color:#fff;padding-top:clamp(1.3rem,2.5vw,2.2rem);min-width:0}
 .mes{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
-.mes h3{font-size:clamp(1.7rem,3.6vw,3rem);margin-right:auto}
+.mes h3{font-size:clamp(1.2rem,2.5vw,2.1rem);margin-right:auto}
 .mes h3::first-letter{text-transform:uppercase}
 .mes [data-mes]{width:2.9rem;height:2.9rem;border:2px solid #fff;background:none;color:#fff;font-size:1.8rem;line-height:1}
 .mes [data-mes]:hover{background:#fff;color:var(--telon)}
@@ -86,3 +86,4 @@ body:not(.admin) .solo-admin{display:none}
 #editor{border:0;border-radius:1.6rem}
 #editor input,#editor textarea{border-radius:.7rem}
 @media(max-width:640px){.agenda{margin-inline:calc(var(--m)*-1 + var(--aire))}#dias button{border-radius:.65rem}}
+#lista-notas .enlace{color:inherit}
