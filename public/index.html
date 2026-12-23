@@ -8,27 +8,30 @@
 <meta property="og:title" content="Roca Firme a las Naciones">
 <meta property="og:description" content="Un lugar de encuentro con Dios en Iztapalapa, Ciudad de México. Domingos a las 12:00 p.m.">
 <meta property="og:image" content="https://i.ytimg.com/vi/FrhoUImREWU/hqdefault.jpg">
-<meta name="theme-color" content="#24211f">
+<meta name="theme-color" content="#2438f5">
 <link rel="icon" href="/icono.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Marcellus&family=Marcellus+SC&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Unbounded:wght@400..800&display=swap">
 <link rel="stylesheet" href="/estilos.css">
 <link rel="stylesheet" href="/agenda.css">
 </head>
 <body>
 <a class="salto" href="#contenido">Ir al contenido</a>
-<header class="portada">
-  <div class="brazo a1"><a id="reciente" hidden></a></div>
-  <div class="brazo a2">
-    <nav aria-label="Secciones"><a href="#videos">Videos</a><a href="#eventos">Eventos</a><a href="#galeria" hidden>Galería</a><a href="#publicaciones">Publicaciones</a><a href="#musica">Música</a><a href="#visitanos">Visítanos</a></nav>
-    <h1>Roca Firme <span>a las Naciones</span></h1>
+<div class="barra">
+  <a class="marca" href="#inicio"><img src="/icono.svg" alt="" width="40" height="40">Roca Firme</a>
+  <button class="abrir-menu" popovertarget="menu">Menú</button>
+  <nav id="menu" popover aria-label="Secciones"><a href="#videos">Videos</a><a href="#eventos">Eventos</a><a href="#galeria" hidden>Galería</a><a href="#publicaciones">Publicaciones</a><a href="#musica">Música</a><a href="#visitanos">Visítanos</a><button class="cerrar-menu" popovertarget="menu" popovertargetaction="hide">Cerrar</button></nav>
+</div>
+<header class="portada" id="inicio">
+  <div class="saludo">
+    <h1>Roca Firme <br>a las <br>Naciones</h1>
+    <p>Un lugar de encuentro con Dios. Ven como eres y forma parte de lo que Él está haciendo en Iztapalapa.</p>
+    <p class="acciones"><a class="boton sol" href="#visitanos">Quiero visitarlos</a><a href="https://wa.me/525532404179">Escribir por WhatsApp</a></p>
   </div>
-  <div class="brazo a3"><p class="domingo">Domingos<br>12:00 a 2:00 p.m.</p></div>
-  <div class="brazo a4">
-    <p class="lema">Un lugar de encuentro con Dios</p>
-    <p>Te invitamos a formar parte de lo que Dios está haciendo. Nuestra visión es provocar un encuentro real entre Dios y el hombre: ser como Jesús.</p>
-    <p class="domingo-movil">Domingos de 12:00 a 2:00 p.m.</p>
-    <p class="acciones"><a class="boton" href="#visitanos">Cómo llegar</a><a href="https://wa.me/525532404179">Escribir por WhatsApp</a></p>
+  <div class="cruz" aria-hidden="true"><img src="/fotos/celebracion-6.jpg" alt=""><img src="/fotos/aniversario-2.jpg" alt=""><img src="/fotos/celebracion-3.jpg" alt=""><img src="/fotos/convencion-1.jpg" alt=""></div>
+  <div class="datos">
+    <a href="#eventos"><span>Nos reunimos</span><strong>Domingos de 12:00 a 2:00 p.m.</strong></a>
+    <a id="reciente" hidden></a>
   </div>
 </header>
 <main id="contenido">
@@ -74,7 +77,7 @@
     <div>
       <h2>Vida en Plenitud</h2>
       <p>Ricardo González y Yessica Olvera conversan en vivo por Facebook sobre la fe en la vida diaria.</p>
-      <p><a class="boton claro" href="https://www.facebook.com/profile.php?id=100064447491493&amp;sk=reels_tab">Ver los programas</a></p>
+      <p><a class="boton tinta" href="https://www.facebook.com/profile.php?id=100064447491493&amp;sk=reels_tab">Ver los programas</a></p>
     </div>
     <iframe title="Programa: Vuelve a intentarlo" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture; web-share" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F100064447491493%2Fvideos%2F1158619843318743%2F&amp;show_text=false&amp;locale=es_LA"></iframe>
   </section>
@@ -89,7 +92,7 @@
   </section>
   <section id="visitanos">
     <div>
-      <h2>Visítanos</h2>
+      <h2>Te esperamos este domingo</h2>
       <p class="hora">Domingos<br>de 12:00 a 2:00 p.m.</p>
       <address>Calle 16 de Marzo de 1861 núm. 2146<br>Col. Leyes de Reforma 3ra Sección<br>Iztapalapa, 09310, Ciudad de México</address>
       <p class="acciones"><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+16+de+Marzo+de+1861+2146%2C+Leyes+de+Reforma+3ra+Secci%C3%B3n%2C+Iztapalapa%2C+09310+CDMX">Abrir en Google Maps</a><a href="https://wa.me/525532404179">WhatsApp 55 3240 4179</a></p>
