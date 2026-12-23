@@ -24,6 +24,10 @@ El token nunca debe guardarse en este repositorio.
 
 El primer cuadro es el muro de Facebook y se actualiza solo. Los demás son publicaciones destacadas: `PUBLICACIONES` en `public/_worker.js`.
 
+## Eventos y notas
+
+Se guardan en la base de datos D1 `roca-firme-agenda` (tablas en `esquema.sql`). En la página: Eventos > Administrar > escribir el código. Con el código se puede agregar, editar y borrar, y también cambiar el código. Tras 8 intentos fallidos se bloquea esa conexión 15 minutos.
+
 ## Horarios y dirección
 
 Están en `public/index.html`, sección `visitanos`, y el horario del domingo también en la portada.

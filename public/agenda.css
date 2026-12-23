@@ -1,0 +1,40 @@
+h3{font:400 1.9rem/1.15 Marcellus,serif;margin:0}
+.control{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem}
+.enlace{border:0;background:none;padding:.3rem 0;color:var(--telon);text-decoration:underline;text-underline-offset:.2em}
+body:not(.admin) .solo-admin{display:none}
+.agenda{display:grid;grid-template-columns:1.25fr 1fr;gap:2.5rem clamp(2rem,5vw,5rem);align-items:start}
+.mes{display:flex;justify-content:space-between;align-items:center;background:var(--telon);color:#fff;padding:.5rem}
+.mes h3::first-letter{text-transform:uppercase}
+.mes button{width:2.8rem;height:2.8rem;border:0;background:none;color:#fff;font-size:1.9rem;line-height:1}
+#dias{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:#c3cad0;border:1px solid #c3cad0}
+#dias b{background:var(--blanco);text-align:center;font-weight:500;font-size:1rem;color:var(--gris);padding:.4rem 0}
+#dias>span,#dias>button{min-height:5.2rem;border:0;background:var(--blanco);padding:.35rem .45rem;text-align:left;color:inherit;display:flex;flex-direction:column;align-items:start;gap:.2rem;min-width:0}
+#dias>.fuera{background:#dde2e5}
+#dias>button:hover{background:#fff6df}
+#dias>.hoy i{background:var(--basalto);color:#fff;padding:0 .45rem}
+#dias>[aria-pressed=true]{outline:3px solid var(--oro);outline-offset:-3px}
+#dias i{font-style:normal}
+#dias em{font:500 .88rem/1.2 "Alegreya Sans",sans-serif;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-left:4px solid var(--oro);padding-left:.35rem}
+#dias em.evento{border:0;background:var(--telon);color:#fff;padding:.12rem .35rem}
+#lista-eventos{list-style:none;margin:1.2rem 0;padding:0}
+#lista-eventos li{display:grid;grid-template-columns:4.2rem 1fr;gap:1.1rem;padding:1rem 0;border-top:1px solid #b6bdc3}
+#lista-eventos time{font:400 2.5rem/1 Marcellus,serif;text-align:center}
+#lista-eventos time small{display:block;font:500 1rem/1.3 "Alegreya Sans",sans-serif}
+#lista-eventos strong,#lista-notas h3{display:block;font:400 1.5rem/1.2 Marcellus,serif}
+#lista-eventos p,#lista-notas p{margin:.3rem 0 0;white-space:pre-line;overflow-wrap:anywhere}
+#notas{background:#dbe3f3}
+#lista-notas{list-style:none;margin:0;padding:0;columns:3;column-gap:1.4rem}
+#lista-notas li{break-inside:avoid;background:#fff;padding:1.4rem 1.5rem;margin-bottom:1.4rem;border-top:6px solid;border-image:var(--dorado) 1}
+#lista-notas time{color:var(--gris);font-size:1rem}
+#editor{border:0;padding:0;width:min(94vw,34rem);background:var(--blanco);color:var(--tinta);border-top:8px solid;border-image:var(--dorado) 1}
+#editor::backdrop{background:#000b}
+#editor form{padding:1.6rem}
+#editor label{display:block;margin-top:1rem;font-weight:500}
+#editor input,#editor textarea{display:block;width:100%;margin-top:.25rem;padding:.6rem .7rem;font:inherit;border:1px solid #8d959c;background:#fff;color:inherit}
+#editor textarea{min-height:8rem;resize:vertical}
+#editor-error{color:#a3201a;font-weight:500;margin:1rem 0 0;min-height:1.5em}
+@media(max-width:900px){.agenda{grid-template-columns:1fr}#lista-notas{columns:2}}
+@media(max-width:640px){#lista-notas{columns:1}
+#dias>span,#dias>button{min-height:3.3rem;align-items:center;padding:.3rem 0}
+#dias em,#dias em.evento{width:.6rem;height:.6rem;padding:0;border:0;background:var(--oro);text-indent:-99rem}
+#dias em.evento{background:var(--telon)}}

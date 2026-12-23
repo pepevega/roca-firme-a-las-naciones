@@ -13,13 +13,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Marcellus&family=Marcellus+SC&display=swap">
 <link rel="stylesheet" href="/estilos.css">
+<link rel="stylesheet" href="/agenda.css">
 </head>
 <body>
 <a class="salto" href="#contenido">Ir al contenido</a>
 <header class="portada">
   <div class="brazo a1"><a id="reciente" hidden></a></div>
   <div class="brazo a2">
-    <nav aria-label="Secciones"><a href="#videos">Videos</a><a href="#galeria" hidden>Galería</a><a href="#publicaciones">Publicaciones</a><a href="#visitanos">Visítanos</a></nav>
+    <nav aria-label="Secciones"><a href="#videos">Videos</a><a href="#eventos">Eventos</a><a href="#galeria" hidden>Galería</a><a href="#publicaciones">Publicaciones</a><a href="#visitanos">Visítanos</a></nav>
     <h1>Roca Firme <span>a las Naciones</span></h1>
   </div>
   <div class="brazo a3"><p class="domingo">Domingos<br>12:00 a 2:00 p.m.</p></div>
@@ -40,10 +41,28 @@
     <p>106 lecturas en la Nueva Traducción Viviente. Toma un libro del estante; los más anchos tienen más lecturas.</p>
     <ul id="estante"></ul>
   </section>
+  <section id="eventos">
+    <div class="titulo"><h2>Eventos</h2><div class="control"><button class="boton solo-admin" data-nuevo="evento">Agregar evento</button><button class="enlace solo-admin" data-codigo>Cambiar código</button><button class="enlace" data-entrar>Administrar</button></div></div>
+    <div class="agenda">
+      <div class="calendario">
+        <div class="mes"><button data-mes="-1" aria-label="Mes anterior">‹</button><h3 id="mes" aria-live="polite"></h3><button data-mes="1" aria-label="Mes siguiente">›</button></div>
+        <div id="dias"></div>
+      </div>
+      <div>
+        <h3 id="titulo-lista">Próximos eventos</h3>
+        <ul id="lista-eventos"></ul>
+        <button class="enlace" id="ver-proximos" hidden>Ver todos los próximos</button>
+      </div>
+    </div>
+  </section>
   <section id="galeria" hidden>
     <div class="titulo"><h2>Galería</h2><div id="filtros" role="group" aria-label="Filtrar fotos por evento"></div></div>
     <div id="fotos"></div>
     <button id="mas" class="boton" hidden>Ver más fotos</button>
+  </section>
+  <section id="notas" hidden>
+    <div class="titulo"><h2>Notas</h2><div class="control"><button class="boton solo-admin" data-nuevo="nota">Agregar nota</button></div></div>
+    <ul id="lista-notas"></ul>
   </section>
   <section id="publicaciones">
     <div class="titulo"><h2>Publicaciones</h2><div class="flechas"><button data-mover="-1" aria-label="Publicaciones anteriores">‹</button><button data-mover="1" aria-label="Más publicaciones">›</button></div></div>
@@ -58,7 +77,7 @@
       <p>Ricardo González y Yessica Olvera conversan en vivo por Facebook sobre la fe en la vida diaria.</p>
       <p><a class="boton claro" href="https://www.facebook.com/profile.php?id=100064447491493&amp;sk=reels_tab">Ver los programas</a></p>
     </div>
-    <iframe title="Programa: Sanar para disfrutar" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture; web-share" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F100064447491493%2Fvideos%2F3294575907399054%2F&amp;show_text=false&amp;locale=es_LA"></iframe>
+    <iframe title="Programa: Vuelve a intentarlo" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture; web-share" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F100064447491493%2Fvideos%2F1158619843318743%2F&amp;show_text=false&amp;locale=es_LA"></iframe>
   </section>
   <section id="visitanos">
     <div>
@@ -73,6 +92,8 @@
 <footer><p>Roca Firme a las Naciones</p><p><a href="https://wa.me/525532404179">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100064447491493">Facebook</a><a href="https://www.youtube.com/@rocafirmealasnaciones5311">YouTube</a></p></footer>
 <a class="whats" href="https://wa.me/525532404179"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>WhatsApp</a>
 <dialog id="visor" aria-label="Foto ampliada"><img alt=""><div><button data-paso="-1">Anterior</button><button data-paso="1">Siguiente</button><a>Ver en Facebook</a><button data-cerrar>Cerrar</button></div></dialog>
+<dialog id="editor" aria-labelledby="editor-titulo"><form><h3 id="editor-titulo"></h3><div id="campos"></div><p id="editor-error" role="alert"></p><div class="control"><button class="boton" type="submit"></button><button class="enlace" type="button" data-cancelar>Cancelar</button></div></form></dialog>
 <script src="/app.js" type="module"></script>
+<script src="/agenda.js" type="module"></script>
 </body>
 </html>

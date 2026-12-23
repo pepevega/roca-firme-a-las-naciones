@@ -111,6 +111,7 @@ async function foto(nombre) {
 export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
+    if (pathname === "/api/agenda") return agenda(request, env.AGENDA);
     if (pathname.startsWith("/fotos/")) return foto(pathname.slice(7));
     if (pathname !== "/api/contenido") return env.ASSETS.fetch(request);
     let datos = await env.CONTENIDO.get(CLAVE, "json");
@@ -121,3 +122,81 @@ export default {
     return Response.json({ videos, albumes, publicaciones: PUBLICACIONES }, { headers: { "Cache-Control": "public, max-age=60" } });
   },
 };
+
+/* Eventos y notas: todos pueden leer; para escribir se necesita el código. */
+const ESPERA = 15 * 60 * 1000;
+const INTENTOS = 8;
+const recorta = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const json = (datos, status = 200) => Response.json(datos, { status, headers: { "Cache-Control": "no-store" } });
+
+export async function cifrar(sal, codigo) {
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${sal}:${codigo}`));
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function iguales(a, b) {
+  let d = a.length ^ b.length;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+// Devuelve null si el código es correcto, o la respuesta de error.
+async function rechazar(request, db) {
+  const ip = request.headers.get("CF-Connecting-IP") ?? "local";
+  const ahora = Date.now();
+  const { n } = await db.prepare("SELECT COUNT(*) AS n FROM intentos WHERE ip = ? AND momento > ?").bind(ip, ahora - ESPERA).first();
+  if (n >= INTENTOS) return json({ error: "Demasiados intentos. Espera 15 minutos." }, 429);
+  let codigo = "";
+  try { codigo = decodeURIComponent(request.headers.get("X-Codigo") ?? ""); } catch {}
+  const fila = await db.prepare("SELECT sal, hash FROM codigo WHERE id = 1").first();
+  if (fila && codigo && iguales(fila.hash, await cifrar(fila.sal, codigo))) return null;
+  await db.prepare("DELETE FROM intentos WHERE momento <= ?").bind(ahora - ESPERA).run();
+  await db.prepare("INSERT INTO intentos (ip, momento) VALUES (?, ?)").bind(ip, ahora).run();
+  return json({ error: "El código no es correcto." }, 401);
+}
+
+async function listar(db) {
+  const eventos = await db.prepare("SELECT id, titulo, fecha, hora, lugar, detalle FROM eventos WHERE fecha >= date('now', '-90 days') ORDER BY fecha, hora LIMIT 300").all();
+  const notas = await db.prepare("SELECT id, titulo, texto, creada FROM notas ORDER BY id DESC LIMIT 60").all();
+  return json({ eventos: eventos.results, notas: notas.results });
+}
+
+const fechaValida = (f) => /^\d{4}-\d{2}-\d{2}$/.test(f) && !Number.isNaN(Date.parse(f)) && new Date(f).toISOString().startsWith(f);
+
+export async function agenda(request, db) {
+  if (request.method === "GET") return listar(db);
+  if (request.method !== "POST") return json({ error: "Método no permitido." }, 405);
+  if (Number(request.headers.get("Content-Length") ?? 0) > 20000) return json({ error: "El texto es demasiado largo." }, 413);
+  const error = await rechazar(request, db);
+  if (error) return error;
+  const d = await request.json().catch(() => null);
+  if (!d || typeof d !== "object") return json({ error: "Datos no válidos." }, 400);
+  const id = Number.isInteger(d.id) ? d.id : null;
+  const titulo = recorta(d.titulo, 100);
+  if (d.accion === "evento") {
+    const hora = recorta(d.hora, 5);
+    if (!titulo) return json({ error: "Escribe el nombre del evento." }, 400);
+    if (!fechaValida(d.fecha)) return json({ error: "Elige una fecha válida." }, 400);
+    if (hora && !/^([01]\d|2[0-3]):[0-5]\d$/.test(hora)) return json({ error: "Elige una hora válida." }, 400);
+    const v = [titulo, d.fecha, hora, recorta(d.lugar, 120), recorta(d.detalle, 1000)];
+    if (id) await db.prepare("UPDATE eventos SET titulo = ?, fecha = ?, hora = ?, lugar = ?, detalle = ? WHERE id = ?").bind(...v, id).run();
+    else await db.prepare("INSERT INTO eventos (titulo, fecha, hora, lugar, detalle) VALUES (?, ?, ?, ?, ?)").bind(...v).run();
+  } else if (d.accion === "nota") {
+    const texto = recorta(d.texto, 4000);
+    if (!titulo || !texto) return json({ error: "Escribe el título y la nota." }, 400);
+    const creada = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format();
+    if (id) await db.prepare("UPDATE notas SET titulo = ?, texto = ? WHERE id = ?").bind(titulo, texto, id).run();
+    else await db.prepare("INSERT INTO notas (titulo, texto, creada) VALUES (?, ?, ?)").bind(titulo, texto, creada).run();
+  } else if (d.accion === "borrar-evento" && id) {
+    await db.prepare("DELETE FROM eventos WHERE id = ?").bind(id).run();
+  } else if (d.accion === "borrar-nota" && id) {
+    await db.prepare("DELETE FROM notas WHERE id = ?").bind(id).run();
+  } else if (d.accion === "codigo") {
+    if (typeof d.nuevo !== "string" || d.nuevo.length < 8 || d.nuevo.length > 64) return json({ error: "El código debe tener entre 8 y 64 caracteres." }, 400);
+    const sal = crypto.randomUUID();
+    await db.prepare("UPDATE codigo SET sal = ?, hash = ? WHERE id = 1").bind(sal, await cifrar(sal, d.nuevo)).run();
+  } else if (d.accion !== "entrar") {
+    return json({ error: "Datos no válidos." }, 400);
+  }
+  return listar(db);
+}
