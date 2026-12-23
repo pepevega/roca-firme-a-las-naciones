@@ -6,7 +6,7 @@ body:not(.admin) .solo-admin{display:none}
 .agenda{display:grid;grid-template-columns:minmax(17rem,23rem) 1fr;gap:clamp(1.5rem,4vw,4rem);margin:3.5rem 0 4rem;padding:0 clamp(1.2rem,3vw,3rem) clamp(1.5rem,3vw,2.6rem);background:#1a3478}
 .taco{position:relative;margin:-2rem 0 -4.2rem;filter:drop-shadow(0 14px 16px #0b173a80)}
 #hoja,.arrancada{display:flex;flex-direction:column;height:100%;min-height:31rem;background:#fff;padding:0 1.6rem 1.6rem;text-align:center;box-shadow:0 5px 0 -1px #eef0f1,0 6px 0 -1px #aab1b7,0 11px 0 -3px #eef0f1,0 12px 0 -3px #aab1b7}
-#hoja::before,.arrancada::before{content:"";height:3rem;margin:0 -1.6rem 1.1rem;background:radial-gradient(circle at 22% 50%,#1a3478 .55rem,#0000 .6rem),radial-gradient(circle at 78% 50%,#1a3478 .55rem,#0000 .6rem),var(--dorado);border-bottom:2px dashed #fff}
+#hoja::before,.arrancada::before{content:"";flex:none;height:3rem;margin:0 -1.6rem 1.1rem;background:radial-gradient(circle at 22% 50%,#1a3478 .55rem,#0000 .6rem),radial-gradient(circle at 78% 50%,#1a3478 .55rem,#0000 .6rem),var(--dorado);border-bottom:2px dashed #fff}
 .arrancada{position:absolute;inset:0;pointer-events:none;box-shadow:none;transform-origin:85% 0}
 .arrancada::before{background:none;border-color:#0000}
 .arrancada{clip-path:inset(3rem 0 0)}
