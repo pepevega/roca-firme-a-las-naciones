@@ -1,7 +1,25 @@
-import { VIDEOS, INSERTOS } from "./inicial.js";
+// Contenido de respaldo: se usa si YouTube o Facebook no responden.
+const VIDEOS = [
+  ["FrhoUImREWU", "Pastorela Roca firme a las Naciones 2026"],
+  ["DqGguAiJKAQ", "Bienvenidos a Roca Firme a las Naciones"],
+  ["UM9Gd9eRAE4", "Cuarto Aniversario Roca Firme a las Naciones."],
+  ["QQcdqYGLpJw", "Bautismos del 26 de Junio 2021"],
+  ["vRTXFkyOfe0", "Palabras del Apóstol Gilberto Herrara"],
+  ["7UXeDSUNAVs", "Roca Firme a las Naciones Tercer Aniversario"],
+  ["oN-rgMmvXHM", "Roca Firme Ciudad de Mexico recuento del segundo año."],
+  ["NUlm276Lm2s", "Roca Firme Ciudad de México. Recuento primer año."],
+].map(([id, titulo]) => ({ id, titulo }));
+
+// Publicaciones de Facebook con fotos (alto = ancho * proporcion + extra).
+const INSERTOS = [
+  { foto: "1603316508493250", titulo: "Intimidad en el matrimonio", proporcion: 0.84, extra: 215 },
+  { foto: "1605669544924613", titulo: "Tiempo de alabanza", proporcion: 0.75, extra: 100 },
+  { foto: "1605670958257805", titulo: "Reunión de la iglesia", proporcion: 0.75, extra: 115 },
+];
 
 const CANAL = "oqhWM-nuGb88vd2MBEcsEA"; // ID del canal sin el prefijo "UC"
 const CLAVE = "contenido";
+const VIGENCIA = 30 * 60 * 1000;
 const ENTIDADES = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", apos: "'" };
 
 export function leerFeed(xml) {
@@ -62,18 +80,20 @@ async function actualizar(env, previo) {
   const nuevo = {
     videos: v.status === "fulfilled" ? v.value : base.videos,
     albumes: a.status === "fulfilled" ? a.value : base.albumes,
+    revisado: Date.now(),
   };
-  if (JSON.stringify(nuevo) !== JSON.stringify(previo)) await env.CONTENIDO.put(CLAVE, JSON.stringify(nuevo));
+  await env.CONTENIDO.put(CLAVE, JSON.stringify(nuevo));
   return nuevo;
 }
 
 export default {
-  async fetch(request, env) {
-    if (new URL(request.url).pathname !== "/api/contenido") return new Response("No encontrado", { status: 404 });
-    const datos = (await env.CONTENIDO.get(CLAVE, "json")) ?? (await actualizar(env, null));
-    return Response.json({ ...datos, insertos: INSERTOS }, { headers: { "Cache-Control": "public, max-age=300" } });
-  },
-  async scheduled(_evento, env) {
-    await actualizar(env, await env.CONTENIDO.get(CLAVE, "json"));
+  async fetch(request, env, ctx) {
+    if (new URL(request.url).pathname !== "/api/contenido") return env.ASSETS.fetch(request);
+    let datos = await env.CONTENIDO.get(CLAVE, "json");
+    if (!datos) datos = await actualizar(env, null);
+    // Se responde con lo guardado y se actualiza en segundo plano.
+    else if (Date.now() - (datos.revisado ?? 0) > VIGENCIA) ctx.waitUntil(actualizar(env, datos));
+    const { videos, albumes } = datos;
+    return Response.json({ videos, albumes, insertos: INSERTOS }, { headers: { "Cache-Control": "public, max-age=300" } });
   },
 };

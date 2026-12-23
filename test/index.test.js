@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { leerFeed, unirVideos, leerPublicaciones } from "../src/index.js";
+import { leerFeed, unirVideos, leerPublicaciones } from "../public/_worker.js";
 
 test("lee el feed de YouTube", () => {
   const xml = "<feed><title>Canal</title><entry><yt:videoId>FrhoUImREWU</yt:videoId><title>Fe &amp; vida</title><published>2026-12-22T00:00:00+00:00</published></entry></feed>";
@@ -19,4 +19,12 @@ test("agrupa fotos por publicación y omite videos", () => {
     { created_time: "2026", attachments: { data: [foto("3")] } },
   ]);
   assert.deepEqual(r.map((x) => [x.titulo, x.fotos.length]), [["Retiro", 2], ["Fotos de la iglesia", 1]]);
+});
+test("responde con lo guardado y actualiza si ya venció", async () => {
+  let tarea;
+  const env = { CONTENIDO: { get: async () => ({ videos: [{ id: "x" }], albumes: [], revisado: 0 }), put: async () => {} } };
+  globalThis.fetch = async () => new Response("", { status: 500 });
+  const r = await (await import("../public/_worker.js")).default.fetch(new Request("https://x/api/contenido"), env, { waitUntil: (p) => (tarea = p) });
+  assert.deepEqual((await r.json()).videos, [{ id: "x" }]);
+  assert.deepEqual((await tarea).videos, [{ id: "x" }]);
 });

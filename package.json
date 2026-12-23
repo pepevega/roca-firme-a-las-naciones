@@ -2,6 +2,6 @@
   "name": "roca-firme-a-las-naciones",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test", "dev": "wrangler dev", "deploy": "wrangler deploy" },
+  "scripts": { "test": "node --test", "dev": "wrangler pages dev", "deploy": "wrangler pages deploy --branch main" },
   "devDependencies": { "wrangler": "^4.0.0" }
 }

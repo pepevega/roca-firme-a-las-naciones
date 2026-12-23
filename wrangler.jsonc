@@ -1,11 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "roca-firme-a-las-naciones",
-  "main": "src/index.js",
+  "name": "rocafirmealasnaciones",
+  "pages_build_output_dir": "./public",
   "compatibility_date": "2026-12-23",
-  "assets": { "directory": "./public" },
   "kv_namespaces": [{ "binding": "CONTENIDO", "id": "2e008c85ebe14ae69aa30ff2129774d2" }],
-  "vars": { "FB_GRAPH_VERSION": "v24.0" },
-  "triggers": { "crons": ["*/30 * * * *"] },
-  "observability": { "enabled": true, "traces": { "enabled": true } }
+  "vars": { "FB_GRAPH_VERSION": "v24.0" }
 }
