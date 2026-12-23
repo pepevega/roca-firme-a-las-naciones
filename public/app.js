@@ -93,17 +93,42 @@ function pintarGaleria(albumes) {
   pintar(mezcla, 24);
 }
 
+// Mientras llega el contenido la página crece: se mantiene en su lugar hasta que la persona la toque.
+let tocada = false;
+for (const tipo of ["pointerdown", "touchstart", "wheel", "keydown"]) addEventListener(tipo, () => { tocada = true; }, { once: true, passive: true });
+const invitacion = location.hash === "#eventos";
+function colocar() {
+  if (tocada) return;
+  if (invitacion) $("#eventos").scrollIntoView({ behavior: "instant" });
+  else scrollTo({ top: 0, behavior: "instant" });
+}
+const tamano = new ResizeObserver(colocar);
+tamano.observe(document.body);
+setTimeout(() => {
+  tamano.disconnect();
+  if (invitacion) history.replaceState(null, "", location.pathname + location.search);
+}, 5000);
+
+// El menú se desplaza sin cambiar la dirección, para que al volver a abrir se vea la portada.
+document.addEventListener("click", (e) => {
+  const enlace = e.target.closest('a[href^="#"]:not(.salto)');
+  if (!enlace) return;
+  e.preventDefault();
+  $(enlace.getAttribute("href")).scrollIntoView();
+});
+
 $("#menu").onclick = (e) => { if (e.target.closest("a")) $("#menu").hidePopover(); };
 
 const tira = $("#tira");
 const ancho = Math.min(350, Math.floor(innerWidth * 0.84));
-$("#muro").src = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(PAGINA)}&tabs=timeline&width=${ancho}&height=640&small_header=true&adapt_container_width=true&hide_cover=true&locale=es_LA`;
+$("#muro").dataset.src = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(PAGINA)}&tabs=timeline&width=${ancho}&height=640&small_header=true&adapt_container_width=true&hide_cover=true&locale=es_LA`;
 $(".flechas").onclick = (e) => {
   if (e.target.dataset.mover) tira.scrollBy({ left: Number(e.target.dataset.mover) * (ancho + 22) * Math.max(1, Math.floor(innerWidth / 500)), behavior: "smooth" });
 };
 function pintarPublicaciones(publicaciones) {
   tira.append(...publicaciones.map((p) => {
-    const f = el("iframe", { title: p.titulo, loading: "lazy", src: `https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(`https://www.facebook.com/photo.php?fbid=${p.foto}`)}&show_text=true&width=${ancho}&locale=es_LA` });
+    const f = el("iframe", { title: p.titulo, loading: "lazy" });
+    f.dataset.src = `https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(`https://www.facebook.com/photo.php?fbid=${p.foto}`)}&show_text=true&width=${ancho}&locale=es_LA`;
     f.style.height = `${Math.round(ancho * p.proporcion + p.extra)}px`;
     return f;
   }));
@@ -120,3 +145,13 @@ try {
   console.error(error);
   if (!$(".video")) $("#lista-videos").append(el("p", {}, "No se pudieron cargar los videos. ", el("a", { href: "https://www.youtube.com/@rocafirmealasnaciones5311", textContent: "Míralos en YouTube" })));
 }
+
+// Facebook, Spotify y el mapa se cargan hasta que su sección está cerca.
+const cercania = new IntersectionObserver((secciones) => {
+  for (const { target, isIntersecting } of secciones) {
+    if (!isIntersecting) continue;
+    cercania.unobserve(target);
+    for (const f of target.querySelectorAll("iframe[data-src]")) f.src = f.dataset.src;
+  }
+}, { rootMargin: "900px 0px" });
+for (const s of document.querySelectorAll("section:has(iframe[data-src])")) cercania.observe(s);

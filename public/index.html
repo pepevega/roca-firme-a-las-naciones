@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// La página siempre abre en la portada; solo las invitaciones (#eventos) llevan a otra sección.
+history.scrollRestoration = "manual";
+if (location.hash && location.hash !== "#eventos") history.replaceState(null, "", location.pathname + location.search);
+</script>
 <title>Roca Firme a las Naciones | Iglesia cristiana en Iztapalapa</title>
 <meta name="description" content="Un lugar de encuentro con Dios. Iglesia cristiana en Leyes de Reforma, Iztapalapa. Domingos de 12:00 a 2:00 p.m.">
 <meta property="og:title" content="Roca Firme a las Naciones">
@@ -87,7 +92,7 @@
       <p>Ricardo González y Yessica Olvera conversan en vivo por Facebook sobre la fe en la vida diaria.</p>
       <p><a class="boton" href="https://www.facebook.com/profile.php?id=100064447491493&amp;sk=reels_tab">Ver los programas</a></p>
     </div>
-    <iframe title="Programa: Vuelve a intentarlo" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture; web-share" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F100064447491493%2Fvideos%2F1158619843318743%2F&amp;show_text=false&amp;locale=es_LA"></iframe>
+    <iframe title="Programa: Vuelve a intentarlo" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture; web-share" data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F100064447491493%2Fvideos%2F1158619843318743%2F&amp;show_text=false&amp;locale=es_LA"></iframe>
   </section>
   <section id="musica">
     <div>
@@ -96,7 +101,7 @@
       <p>Para oírlas completas, inicia sesión en Spotify.</p>
       <p class="acciones"><a class="boton" href="https://open.spotify.com/playlist/2HWscRmdtOQ7bUrJDMjESl">Abrir en Spotify</a></p>
     </div>
-    <iframe title="Lista de canciones en Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/playlist/2HWscRmdtOQ7bUrJDMjESl"></iframe>
+    <iframe title="Lista de canciones en Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" data-src="https://open.spotify.com/embed/playlist/2HWscRmdtOQ7bUrJDMjESl"></iframe>
   </section>
   <section id="visitanos">
     <div>
@@ -105,7 +110,7 @@
       <address>Calle 16 de Marzo de 1861 núm. 2146<br>Col. Leyes de Reforma 3ra Sección<br>Iztapalapa, 09310, Ciudad de México</address>
       <p class="acciones"><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+16+de+Marzo+de+1861+2146%2C+Leyes+de+Reforma+3ra+Secci%C3%B3n%2C+Iztapalapa%2C+09310+CDMX">Abrir en Google Maps</a><a href="https://wa.me/525532404179">WhatsApp 55 3240 4179</a></p>
     </div>
-    <iframe title="Mapa de la ubicación" loading="lazy" src="https://maps.google.com/maps?q=Calle+16+de+Marzo+de+1861+2146%2C+Leyes+de+Reforma+3ra+Secci%C3%B3n%2C+Iztapalapa%2C+09310+CDMX&amp;z=16&amp;hl=es&amp;output=embed"></iframe>
+    <iframe title="Mapa de la ubicación" loading="lazy" data-src="https://maps.google.com/maps?q=Calle+16+de+Marzo+de+1861+2146%2C+Leyes+de+Reforma+3ra+Secci%C3%B3n%2C+Iztapalapa%2C+09310+CDMX&amp;z=16&amp;hl=es&amp;output=embed"></iframe>
   </section>
 </main>
 <footer><p>Roca Firme a las Naciones</p><p><a href="https://wa.me/525532404179">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=100064447491493">Facebook</a><a href="https://www.youtube.com/@rocafirmealasnaciones5311">YouTube</a></p></footer>
