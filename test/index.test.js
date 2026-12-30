@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { leerFeed, unirVideos, leerPublicaciones, leerGaleria } from "../public/_worker.js";
+import { leerFeed, unirVideos, leerPublicaciones, leerGaleria, redirigir } from "../public/_worker.js";
 
 test("lee el feed de YouTube", () => {
   const xml = "<feed><title>Canal</title><entry><yt:videoId>FrhoUImREWU</yt:videoId><title>Fe &amp; vida</title><published>2026-12-22T00:00:00+00:00</published></entry></feed>";
@@ -32,4 +32,12 @@ test("la galería apunta a archivos que existen", async () => {
   const { readFile, access } = await import("node:fs/promises");
   const lista = JSON.parse(await readFile("fotos/galeria.json", "utf8"));
   for (const a of leerGaleria(lista)) for (const f of a.fotos) await access("." + f.src);
+});
+test("la dirección anterior lleva a la nueva, sin tocar datos, fotos ni el .com", () => {
+  const ir = (u) => redirigir(new URL(u))?.headers.get("Location") ?? null;
+  const v = "https://rocafirmealasnaciones.pages.dev", n = "https://rocafirmealasnaciones.com";
+  assert.equal(ir(`${v}/`), `${n}/`);
+  assert.equal(ir(`${v}/index.html?a=1`), `${n}/index.html?a=1`);
+  assert.equal(ir(`${v}//otro.com`), `${n}//otro.com`);
+  for (const u of [`${v}/api/agenda`, `${v}/fotos/compartir.jpg`, `${n}/`, "https://www.rocafirmealasnaciones.com/", "https://abc.rocafirmealasnaciones.pages.dev/"]) assert.equal(ir(u), null);
 });

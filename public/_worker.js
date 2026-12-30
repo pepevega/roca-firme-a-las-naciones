@@ -108,9 +108,20 @@ async function foto(nombre) {
   return new Response(r.body, { headers: { "Content-Type": nombre.endsWith("webp") ? "image/webp" : "image/jpeg", "Cache-Control": "public, max-age=604800" } });
 }
 
+// La dirección anterior lleva a la nueva. Los datos y las fotos se siguen
+// respondiendo ahí para no romper páginas abiertas ni enlaces ya compartidos.
+const DIRECCION = "https://rocafirmealasnaciones.com";
+export function redirigir(url) {
+  if (url.hostname !== "rocafirmealasnaciones.pages.dev" || /^\/(api|fotos)\//.test(url.pathname)) return null;
+  return new Response(null, { status: 301, headers: { Location: DIRECCION + url.pathname + url.search, "Cache-Control": "public, max-age=3600" } });
+}
+
 export default {
   async fetch(request, env, ctx) {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    const { pathname } = url;
+    const nueva = redirigir(url);
+    if (nueva) return nueva;
     if (pathname === "/api/agenda") return agenda(request, env.AGENDA);
     if (pathname.startsWith("/fotos/")) return foto(pathname.slice(7));
     if (pathname !== "/api/contenido") return env.ASSETS.fetch(request);
